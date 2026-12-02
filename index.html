@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinta Itu Buta — Code Lyric Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="brand">
+        <div class="brand-badge">TS</div>
+        <div>
+          <h1>Code Lyric Studio</h1>
+          <p>Preset: <strong>Armada — Cinta Itu Buta</strong></p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>1. Audio Lagu</h2>
+        <div class="file-drop" id="fileDrop">
+          <input type="file" id="audioInput" accept="audio/*,video/mp4,video/webm" hidden />
+          <div class="file-drop-content">
+            <span class="file-title" id="audioFileName">Pilih file MP3 / WAV / MP4 (opsional)</span>
+            <span class="file-sub">Klik atau seret file audio "Cinta Itu Buta" ke sini</span>
+          </div>
+        </div>
+        <div class="row-2">
+          <label class="field">
+            <span>Mulai Audio (detik)</span>
+            <input type="number" id="audioOffset" value="0" min="0" step="0.1" />
+          </label>
+          <label class="field">
+            <span>Mode Audio</span>
+            <select id="audioMode">
+              <option value="auto">File Lagu (fallback Synth)</option>
+              <option value="synth">Synth Chord (G-C-Am-D)</option>
+              <option value="mute">Tanpa Suara</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Preset &amp; Efek Visual</h2>
+        <div class="row-2">
+          <label class="field">
+            <span>Preset Lirik</span>
+            <select id="presetSelect">
+              <option value="reff">Reff Viral (~24 dtk)</option>
+              <option value="full">Verse + Reff (~42 dtk)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Resolusi Export</span>
+            <select id="resolutionSelect">
+              <option value="1080x1920">1080×1920 (TikTok/Reels HD)</option>
+              <option value="720x1280">720×1280 (Cepat &amp; Ringan)</option>
+            </select>
+          </label>
+        </div>
+        <div class="row-2">
+          <label class="field">
+            <span>Nama File Tab</span>
+            <input type="text" id="tabNameInput" value="cintaItuButa.ts" />
+          </label>
+          <label class="field">
+            <span>Signature Fungsi</span>
+            <input type="text" id="funcSigInput" value="cintaItuButa" />
+          </label>
+        </div>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="toggleBlur" checked /> Depth-of-Field Blur</label>
+          <label class="toggle"><input type="checkbox" id="toggleTilt" checked /> Kamera 3D Tilt</label>
+          <label class="toggle"><input type="checkbox" id="toggleGlow" checked /> Neon Syntax Glow</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>3. Lirik &amp; Timing (detik)</h2>
+          <div class="mini-actions">
+            <button type="button" id="tapSyncBtn" class="btn-secondary" title="Tekan Spasi mengikuti ketukan lagu saat audio diputar">Tap Sync (Spasi)</button>
+            <button type="button" id="resetTimingBtn" class="btn-ghost">Reset</button>
+          </div>
+        </div>
+        <p class="hint" id="tapSyncHint">Format per baris: <code>mulai | durasi | kode_lirik</code>. Gunakan <strong>Tap Sync</strong> jika memakai file audio MP3 sendiri agar ketikan pas 100% dengan vokal.</p>
+        <textarea id="lyricsEditor" rows="10" spellcheck="false"></textarea>
+      </section>
+
+      <section class="actions-bar">
+        <div class="playback-row">
+          <button type="button" id="previewBtn" class="btn-secondary">▶ Preview</button>
+          <button type="button" id="stopBtn" class="btn-ghost">■ Stop</button>
+          <span class="time-readout" id="timeReadout">00.0s / 00.0s</span>
+        </div>
+        <button type="button" id="exportBtn" class="btn-primary">⬇ Render &amp; Download Video</button>
+        <div class="progress-wrap" id="progressWrap" hidden>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="progress-text" id="progressText">Menyiapkan render...</span>
+        </div>
+      </section>
+    </aside>
+
+    <main class="stage">
+      <div class="preview-frame">
+        <canvas id="lyricCanvas" width="1080" height="1920"></canvas>
+        <div class="tap-overlay" id="tapOverlay" hidden>
+          <span>TAP SYNC AKTIF — Tekan <strong>SPASI</strong> di setiap awal baris!</span>
+          <small id="tapNextLine"></small>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
